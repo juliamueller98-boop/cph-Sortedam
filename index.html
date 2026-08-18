@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<!-- Keeps the page out of Google. Do not remove unless you want this publicly searchable. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Julia &amp; Christian, application for Sortedam Dossering 9, 5. tv.</title>
+<meta name="description" content="A short introduction from Julia and Christian, applicants for the top-floor apartment at Sortedam Dossering 9, 5. tv., 2200 København N.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: only light;
+    --chalk:#EDEFEC;
+    --chalk-2:#E3E7E2;
+    --ink:#14201C;
+    --harbour:#0F3B3A;
+    --brick:#B8452F;
+    --muted:#5A6560;
+    --line:rgba(20,32,28,.14);
+    --shadow:0 1px 2px rgba(20,32,28,.05), 0 8px 24px rgba(20,32,28,.06);
+    --maxw:1180px;
+    --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --body:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden;color-scheme:only light;background:#EDEFEC}
+  body{
+    margin:0;
+    background:var(--chalk);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    overflow-wrap:break-word;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--harbour)}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* Manche Browser und In-App-Viewer faerben Seiten im Dark Mode automatisch um.
+     Hier werden die Farben deshalb ausdruecklich noch einmal gesetzt. */
+  @media (prefers-color-scheme: dark){
+    html,body{background:#EDEFEC;color:#14201C}
+    body p,body li,body dd,body h1,body h2,body h3{color:inherit}
+    .muted,.eyebrow,.life-grid figcaption{color:#5A6560}
+    .facts li{background:rgba(255,255,255,.6);color:#14201C}
+    .role{color:#B8452F}
+    .role a.li{color:#14201C;border-bottom-color:#B8452F}
+    .hero h1 em{color:#B8452F}
+    .answered{background:#0F3B3A}
+    .answered h2{color:#ffffff}
+    .answered .lede,.answered p{color:rgba(237,239,236,.85)}
+    .answered .eyebrow{color:rgba(237,239,236,.6)}
+    .answered .row dt{color:rgba(237,239,236,.62)}
+    .answered .row dd{color:#EDEFEC}
+    .answered .row dd strong{color:#ffffff}
+    .contact{background:#E3E7E2}
+    .contact-card{background:#EDEFEC;color:#14201C}
+    .ph{background:#E3E7E2;color:#5A6560}
+  }
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 18px;
+  }
+  h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.02}
+  h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.1;margin-bottom:14px}
+  h3{font-size:1.15rem;line-height:1.25}
+  p{margin:0 0 16px}
+  .lede{font-size:clamp(1.05rem,2vw,1.2rem);color:var(--ink);max-width:60ch}
+  .muted{color:var(--muted)}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--chalk);
+    background:var(--harbour);
+    padding:11px 0;
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:56px;padding-bottom:56px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
+  .hero h1 em{font-style:normal;color:var(--brick)}
+  .hero .lede{margin-top:22px}
+
+  .facts{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none;
+  }
+  .facts li{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;background:rgba(255,255,255,.5);
+  }
+
+  /* ---------- image placeholders ---------- */
+  .ph{
+    background:var(--chalk-2);
+    border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:18px;
+    font-family:var(--mono);font-size:11.5px;line-height:1.5;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    overflow:hidden;
+  }
+  .ph:empty,.ph:not(:has(img)){border:1px dashed rgba(20,32,28,.28)}
+  .ph.portrait{aspect-ratio:3/4}
+  .ph.landscape{aspect-ratio:4/3}
+  .ph.wide{aspect-ratio:16/9}
+  .ph.square{aspect-ratio:1/1}
+  .ph img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- people ---------- */
+  .people{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:36px}
+  .person{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:start}
+  .person .ph{margin-bottom:0}
+  .person .person-text{min-width:0}
+  .person h3{margin-bottom:2px}
+  .role{font-family:var(--mono);font-size:12.5px;color:var(--brick);letter-spacing:.04em;margin-bottom:14px}
+  .role a.li{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--brick);white-space:nowrap}
+  .role a.li:hover{color:var(--brick)}
+  .person ul{margin:0;padding-left:18px}
+  .person li{margin-bottom:7px}
+
+  /* ---------- signature: the listing, answered ---------- */
+  .answered{background:var(--harbour);color:var(--chalk);border-top:none}
+  .answered h2{color:#fff}
+  .answered .eyebrow{color:rgba(237,239,236,.6)}
+  .answered .lede{color:rgba(237,239,236,.82)}
+  .sheet{margin-top:36px;border-top:1px solid rgba(237,239,236,.22)}
+  .row{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+    gap:24px;padding:16px 0;
+    border-bottom:1px solid rgba(237,239,236,.16);
+    align-items:baseline;
+  }
+  .row dt{
+    font-family:var(--mono);font-size:13px;letter-spacing:.02em;
+    color:rgba(237,239,236,.62);margin:0;
+  }
+  .row dd{margin:0;font-size:16.5px}
+  .row dd strong{font-weight:600;color:#fff}
+
+  /* ---------- life in cph ---------- */
+  .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  .life-grid figcaption{
+    font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+    color:var(--muted);margin-top:10px;text-transform:none;
+  }
+  .life-grid figure{margin:0}
+
+  /* ---------- practical ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:8px}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{
+    padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;
+  }
+  .checklist li::before{
+    content:"";position:absolute;left:2px;top:19px;
+    width:9px;height:9px;border-radius:50%;background:var(--brick);
+  }
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--chalk-2)}
+  .contact-card{
+    display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;
+    align-items:center;
+    background:var(--chalk);border:1px solid var(--line);border-radius:4px;
+    padding:32px;margin-top:28px;box-shadow:var(--shadow);
+  }
+  .contact-card h3{margin-bottom:10px}
+  .contact-card a{
+    font-family:var(--mono);font-size:14.5px;text-decoration:none;
+    border-bottom:1px solid var(--brick);color:var(--ink);
+  }
+  .contact-card a:hover{color:var(--brick)}
+  .contact-line{margin-bottom:8px}
+
+  footer{padding:36px 0 56px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  /* ---------- motion ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
+
+  /* ---------- responsive ---------- */
+  /* Ab Laptopbreite: mehr Luft, groessere Typo, breitere Bilder */
+  @media (min-width:1000px){
+    body{font-size:17.5px}
+    section{padding:92px 0}
+    .hero{padding-top:70px;padding-bottom:76px}
+    h1{font-size:clamp(3rem,4.6vw,4.4rem)}
+    h2{font-size:clamp(2rem,2.9vw,2.7rem)}
+    .lede{font-size:1.24rem;max-width:62ch}
+    .hero-grid{gap:64px}
+    .people{gap:56px}
+    .person{grid-template-columns:215px minmax(0,1fr);gap:26px}
+    .life-grid{gap:26px}
+    .cols{gap:64px}
+    .contact-card{grid-template-columns:minmax(0,1fr) 320px;gap:48px;padding:40px}
+    .row{padding:18px 0}
+    .row dd{font-size:17px}
+  }
+
+  @media (max-width:860px){
+    .hero-grid,.people,.cols,.contact-card{grid-template-columns:1fr}
+    .hero-grid{gap:32px}
+    .closing-photo{max-width:300px}
+    .row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+    section{padding:52px 0}
+  }
+  @media (max-width:620px){
+    body{font-size:16px;line-height:1.55}
+    .wrap{padding:0 18px}
+    section{padding:40px 0}
+    .hero{padding-top:34px;padding-bottom:38px}
+    h1{font-size:clamp(1.85rem,8.5vw,2.6rem);line-height:1.06}
+    h2{font-size:clamp(1.4rem,6.5vw,1.9rem)}
+    .lede{font-size:1rem}
+    .topbar{font-size:11px;letter-spacing:.06em;padding:9px 0}
+    .topbar .wrap{flex-direction:column}
+    .facts{gap:6px;margin-top:22px}
+    .facts li{font-size:11.5px;padding:5px 11px}
+    .life-grid{grid-template-columns:1fr 1fr;gap:18px}
+    .life-grid figcaption{font-size:11px}
+    .people{gap:34px}
+    .person{grid-template-columns:1fr;gap:16px}
+    .person .ph{max-width:230px}
+    .cols{gap:26px}
+    .ph.portrait{aspect-ratio:4/5}
+    .ph{font-size:10.5px;padding:12px;letter-spacing:.04em}
+    .row dd{font-size:15.5px}
+    .row dt{font-size:12px}
+    .contact-card{padding:22px;gap:22px}
+    .closing-photo{max-width:250px}
+    .person ul{padding-left:16px}
+    footer{padding:28px 0 44px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Application &middot; Sortedam Dossering 9, 5. tv., 2200 KBH N</span>
+    <span>Julia &amp; Christian</span>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Two tenants &middot; Move-in 1 September 2026</p>
+        <h1>We moved our jobs to Copenhagen.<br><em>Now we would like to move into Sortedam Dossering.</em></h1>
+        <p class="lede">
+          We are Julia and Christian. Today we live together in Munich, and this autumn we both
+          transfer within the Boston Consulting Group to the Copenhagen office, Julia as a
+          Consultant and Christian as a Principal. This is not a temporary posting. We asked for
+          the transfer ourselves, we are giving up our flat in Munich, and Copenhagen is where we
+          intend to settle for good. Your apartment would be the perfect place to start that.
+        </p>
+        <ul class="facts">
+          <li>2 adults, no children</li>
+          <li>No pets</li>
+          <li>Non-smokers</li>
+          <li>Two full-time consultant jobs</li>
+          <li>Deposit ready</li>
+        </ul>
+      </div>
+      <div class="ph portrait"><img src="hero.jpg" alt="Julia and Christian"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO WE ARE ============ -->
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Who you would be renting to</p>
+    <h2>Two people, two steady jobs, one plan</h2>
+    <p class="lede muted">
+      Between us we have moved country a few times for study or work, and we know what a landlord
+      actually cares about: rent that arrives on time, someone who looks after the place as if it
+      were their own, and tenants who stay.
+    </p>
+
+    <div class="people">
+      <article class="person">
+        <div class="ph portrait"><img src="julia-2.jpg" alt="Julia"></div>
+        <div class="person-text">
+          <h3>Julia M&uuml;ller</h3>
+        <p class="role">Consultant, Boston Consulting Group &middot; <a class="li" href="https://www.linkedin.com/in/julia-mueller98/" target="_blank" rel="noopener">LinkedIn</a></p>
+        <ul>
+          <li>Law degree with honours from Bucerius Law School in Hamburg, followed by two years at Allen &amp; Overy.</li>
+          <li>At BCG since 2022. Currently on a BCG-sponsored educational leave to finish her PhD, and back at work in November, in Copenhagen.</li>
+          <li>Has lived in Hamburg, Madrid, Sydney and Vienna before Munich, so packing up and settling into a new city is familiar territory.</li>
+          <li>Sails, runs, and is a real travel enthusiast.</li>
+        </ul>
+        </div>
+      </article>
+
+      <article class="person">
+        <div class="ph portrait"><img src="christian.jpg" alt="Christian"></div>
+        <div class="person-text">
+          <h3>Dr. Christian Schneider</h3>
+        <p class="role">Principal, Boston Consulting Group &middot; <a class="li" href="https://www.linkedin.com/in/dr-christian-schneider/" target="_blank" rel="noopener">LinkedIn</a></p>
+        <ul>
+          <li>With BCG since 2020, promoted to Principal in October 2025, working in the Industrial Goods practice.</li>
+          <li>PhD in chemistry from the Technical University of Munich, summa cum laude, before switching to consulting.</li>
+          <li>Has lived in Glasgow and in California, spent a great deal of time in Johannesburg for client work, and has called Munich home for the past ten years.</li>
+          <li>Runs, sails, and spends his weekends on a road bike. The one thing he will genuinely fight for is a good espresso setup in the kitchen.</li>
+        </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE: THE LISTING, ANSWERED ============ -->
+<section class="answered reveal">
+  <div class="wrap">
+    <p class="eyebrow">Your listing, line by line</p>
+    <h2>Everything you wrote in the ad, answered</h2>
+    <p class="lede">
+      Here is your own fact sheet, with our answer next to each line.
+    </p>
+
+    <dl class="sheet">
+      <div class="row">
+        <dt>Available from 1 September 2026</dt>
+        <dd><strong>That timing works for us.</strong> The deposit and prepaid rent of DKK 58,500 each are already set aside and can be transferred as soon as a contract is signed.</dd>
+      </div>
+      <div class="row">
+        <dt>DKK 19,500 + 800 + 300</dt>
+        <dd><strong>Well within our budget on two BCG salaries.</strong> Our employment contracts and pay slips are already included with the application, and we can send anything further your screening needs.</dd>
+      </div>
+      <div class="row">
+        <dt>Pets: no</dt>
+        <dd><strong>None, and none planned.</strong> We are both non-smokers as well.</dd>
+      </div>
+      <div class="row">
+        <dt>Top floor, fifth storey</dt>
+        <dd><strong>We are used to it.</strong> Our flat in Munich is on the fifth floor without a lift, and we both run and cycle, so the stairs are no deterrent.</dd>
+      </div>
+      <div class="row">
+        <dt>Newly renovated</dt>
+        <dd><strong>It will stay that way.</strong> Two tidy adults, no flatmates and no sublets. We treat a home as something to look after rather than to use up.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ LIFE HERE ============ -->
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">How we would live here</p>
+    <h2>Quiet weekdays, outdoors on weekends</h2>
+    <div class="life-grid">
+      <figure>
+        <div class="ph portrait"><img src="sailing.jpg" alt="Julia and Christian sailing"></div>
+        <figcaption>Sailing. The main reason a city on the water made sense to us in the first place.</figcaption>
+      </figure>
+      <figure>
+        <div class="ph portrait"><img src="running.jpg" alt="After a running event in Munich"></div>
+        <figcaption>Running the Lakes in the morning, longer road rides north along the coast on weekends.</figcaption>
+      </figure>
+      <figure>
+        <div class="ph portrait"><img src="travel.jpg" alt="Travelling together in the north"></div>
+        <figcaption>Travelling, cooking for friends, and learning Danish, currently at the stage where the barista is very patient with us.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICALITIES ============ -->
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">The practical side</p>
+    <h2>Documents already with you</h2>
+    <div class="cols">
+      <div>
+        <p>
+          Our employment contracts and pay slips are already attached to the application, so the
+          income side should be settled.
+        </p>
+        <p class="muted">
+          If your screening needs anything beyond that, ask and you will have it the same day.
+        </p>
+      </div>
+      <ul class="checklist">
+        <li>Employment contracts from BCG, sent with our application</li>
+        <li>Recent pay slips for both of us, sent with our application</li>
+        <li>Passports and ID, on request</li>
+        <li>Deposit and prepaid rent available immediately</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact reveal">
+  <div class="wrap">
+    <p class="eyebrow">Thank you</p>
+    <h2>Thank you for considering us</h2>
+    <p class="lede muted">
+      We imagine there is no shortage of interest in this one, so we appreciate you taking the
+      time to look at ours.
+    </p>
+
+    <div class="contact-card">
+      <div>
+        <p>
+          Everything we have seen of the flat suits us: the sloping walls, the three windows
+          looking out over the lakes, and the balcony. Water on the doorstep is what we had been
+          hoping for since we started looking, and we would be delighted to make it our home.
+        </p>
+        <p class="muted" style="margin-bottom:0">
+          Our contact details are in the e-mail this link came with.
+        </p>
+      </div>
+      <div class="ph portrait closing-photo"><img src="closing.jpg" alt="Julia and Christian in Copenhagen"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Made for our move to Copenhagen &middot; Application for Sortedam Dossering 9, 5. tv. &middot; Capital Bolig &middot; Tak for din tid.
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+
+    // Sicherheitsnetz: falls der Observer aus irgendeinem Grund nicht greift,
+    // wird nach 2.5 Sekunden alles sichtbar gemacht.
+    window.setTimeout(function(){
+      els.forEach(function(el){ el.classList.add('in'); });
+    }, 2500);
+  })();
+</script>
+
+</body>
+</html>
